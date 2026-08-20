@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafePH — How to use the app | Walkthrough</title>
+  <meta name="description" content="A step-by-step walkthrough of SafePH, the personal safety and disaster-preparedness app for the Philippines." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    // Apply saved theme before paint to avoid a flash.
+    (function () {
+      var saved = localStorage.getItem('safeph_theme');
+      var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (dark) document.documentElement.classList.add('dark');
+    })();
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            charcoal: '#2D3142', slate2: '#4F5D75', accent: '#EF8354',
+            danger: '#D64045', darkbg: '#1A1B2E', darkcard: '#242538',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="font-sans bg-slate-50 dark:bg-darkbg text-charcoal dark:text-slate-100 antialiased transition-colors">
+
+  <!-- NAV -->
+  <header id="nav" class="fixed top-0 inset-x-0 z-50 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2">
+        <span class="w-9 h-9 rounded-xl bg-danger flex items-center justify-center text-white font-black">S</span>
+        <span id="navBrand" class="font-extrabold text-lg text-white">SafePH</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium" id="navLinks">
+        <a href="#features" class="nav-link text-white/80 hover:text-white">Features</a>
+        <a href="#walkthrough" class="nav-link text-white/80 hover:text-white">Walkthrough</a>
+        <a href="#about" class="nav-link text-white/80 hover:text-white">About</a>
+        <a href="#download" class="nav-link text-white/80 hover:text-white">Download</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button id="themeToggle" onclick="toggleTheme()" aria-label="Toggle dark mode"
+          class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition"></button>
+        <a href="#walkthrough" class="px-4 py-2 rounded-full bg-accent text-white text-sm font-semibold hover:bg-accent/90 transition">Start tour</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="top" class="relative overflow-hidden bg-gradient-to-br from-charcoal via-slate2 to-darkbg text-white">
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-accent/20 rounded-full blur-3xl"></div>
+    <div class="absolute -bottom-32 -left-24 w-96 h-96 bg-danger/20 rounded-full blur-3xl"></div>
+    <div class="relative max-w-6xl mx-auto px-5 pt-32 pb-20 grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-xs font-semibold mb-5">
+          <span class="w-2 h-2 rounded-full bg-accent"></span> Personal safety · Built for the Philippines
+        </span>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.05] tracking-tight">
+          Get help fast.<br><span class="text-accent">Stay safe</span> anywhere.
+        </h1>
+        <p class="mt-5 text-white/70 text-lg max-w-md">
+          SafePH is your personal safety and disaster-preparedness companion. Here's a guided walkthrough of every feature — and exactly how to use it.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="https://drive.google.com/uc?export=download&id=1B9pwZEdwLp7kIqAgN7ZNKDuAR_IDlQgy" target="_blank" rel="noopener"
+            class="px-6 py-3 rounded-full bg-accent text-white font-semibold hover:bg-accent/90 transition shadow-lg shadow-accent/30 flex items-center gap-2">
+            <svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5"><path d="M12 3a1 1 0 0 1 1 1v9.59l2.3-2.3a1 1 0 0 1 1.4 1.42l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 1.4-1.42l2.3 2.3V4a1 1 0 0 1 1-1ZM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1Z"/></svg>
+            Download APK
+          </a>
+          <a href="#walkthrough" class="px-6 py-3 rounded-full bg-white/10 border border-white/20 font-semibold hover:bg-white/20 transition">Take the tour</a>
+        </div>
+        <div class="mt-10 flex gap-8 text-sm">
+          <div><p class="text-2xl font-extrabold">12+</p><p class="text-white/60">Features</p></div>
+          <div><p class="text-2xl font-extrabold">100%</p><p class="text-white/60">On-device data</p></div>
+          <div><p class="text-2xl font-extrabold">₱0</p><p class="text-white/60">Free & keyless APIs</p></div>
+        </div>
+      </div>
+      <div class="relative flex justify-center">
+        <div class="phone-hero">
+          <div class="crop-status w-[260px] rounded-[2rem] shadow-2xl border-[6px] border-black/80">
+            <img src="Image/MainDashboard.jpg" alt="SafePH dashboard" />
+          </div>
+        </div>
+        <div class="phone-hero-back">
+          <div class="crop-status w-[210px] rounded-[1.8rem] shadow-2xl border-[6px] border-black/60">
+            <img src="Image/Login.jpg" alt="SafePH login" />
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="relative h-16 bg-slate-50 dark:bg-darkbg rounded-t-[2.5rem] transition-colors"></div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="max-w-6xl mx-auto px-5 py-16">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <p class="text-accent font-semibold uppercase tracking-wider text-sm">What's inside</p>
+      <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Everything you need in an emergency</h2>
+      <p class="text-slate2 dark:text-slate-400 mt-3">One app for calling help, staying informed, and handling the unexpected — even offline.</p>
+    </div>
+    <div id="featureGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </section>
+
+  <!-- WALKTHROUGH -->
+  <section id="walkthrough" class="bg-white dark:bg-darkcard py-16 border-y border-slate-100 dark:border-white/10 transition-colors">
+    <div class="max-w-6xl mx-auto px-5">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <p class="text-accent font-semibold uppercase tracking-wider text-sm">Step by step</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">A guided walkthrough</h2>
+        <p class="text-slate2 dark:text-slate-400 mt-3">Follow along screen by screen to learn how SafePH works.</p>
+      </div>
+      <div id="steps" class="space-y-24"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="max-w-6xl mx-auto px-5 py-16">
+    <div class="grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <p class="text-accent font-semibold uppercase tracking-wider text-sm">Under the hood</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Private by design</h2>
+        <p class="text-slate2 dark:text-slate-400 mt-4">SafePH keeps your personal data on your device. There's no backend server — everything is device-local or talks directly to free, keyless public APIs.</p>
+        <ul id="aboutList" class="mt-6 space-y-3"></ul>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="crop-status rounded-2xl shadow-lg border-4 border-white">
+          <img src="Image/FirstAid.jpg" alt="First aid" />
+        </div>
+        <div class="crop-status rounded-2xl shadow-lg border-4 border-white mt-8">
+          <img src="Image/EmergencyTools.jpg" alt="Emergency tools" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD -->
+  <section id="download" class="max-w-6xl mx-auto px-5 pb-20">
+    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-charcoal to-slate2 text-white p-8 sm:p-12">
+      <div class="absolute -top-16 -right-16 w-64 h-64 bg-accent/20 rounded-full blur-3xl"></div>
+      <div class="relative grid md:grid-cols-2 gap-8 items-center">
+        <div>
+          <p class="text-accent font-semibold uppercase tracking-wider text-sm">Get the app</p>
+          <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Ready to stay safe?</h2>
+          <p class="text-white/70 mt-3 max-w-md">Download the SafePH Android app and set up your emergency contacts and Medical ID before you ever need them.</p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="https://drive.google.com/uc?export=download&id=1B9pwZEdwLp7kIqAgN7ZNKDuAR_IDlQgy" target="_blank" rel="noopener"
+              class="px-6 py-3 rounded-full bg-accent text-white font-semibold hover:bg-accent/90 transition shadow-lg shadow-accent/30 flex items-center gap-2">
+              <svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5"><path d="M12 3a1 1 0 0 1 1 1v9.59l2.3-2.3a1 1 0 0 1 1.4 1.42l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 1.4-1.42l2.3 2.3V4a1 1 0 0 1 1-1ZM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1Z"/></svg>
+              Download APK
+            </a>
+            <a href="https://drive.google.com/file/d/1B9pwZEdwLp7kIqAgN7ZNKDuAR_IDlQgy/view?usp=drive_link" target="_blank" rel="noopener"
+              class="px-6 py-3 rounded-full bg-white/10 border border-white/20 font-semibold hover:bg-white/20 transition">View on Google Drive</a>
+          </div>
+          <p class="text-white/40 text-xs mt-4">Android only · v1.0.0 · Hosted on Google Drive</p>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-5">
+          <h3 class="font-bold flex items-center gap-2 mb-3"><span class="text-accent">1</span> How to install</h3>
+          <ol class="space-y-2 text-sm text-white/80">
+            <li class="flex gap-2"><span class="text-accent font-bold">1.</span> Tap Download APK and save the file.</li>
+            <li class="flex gap-2"><span class="text-accent font-bold">2.</span> Open it — Android may ask to allow installs from this source.</li>
+            <li class="flex gap-2"><span class="text-accent font-bold">3.</span> Enable "Install unknown apps" for your browser, then tap Install.</li>
+            <li class="flex gap-2"><span class="text-accent font-bold">4.</span> Open SafePH and sign in while you have a connection.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-charcoal text-white/70">
+    <div class="max-w-6xl mx-auto px-5 py-12">
+      <div class="flex flex-col sm:flex-row justify-between gap-6">
+        <div>
+          <div class="flex items-center gap-2 text-white">
+            <span class="w-9 h-9 rounded-xl bg-danger flex items-center justify-center font-black">S</span>
+            <span class="font-extrabold text-lg">SafePH</span>
+          </div>
+          <p class="mt-3 text-sm max-w-xs">Personal safety and disaster preparedness for the Philippines. Version 1.0.0.</p>
+        </div>
+        <div class="text-sm">
+          <p class="text-white font-semibold mb-3">In an emergency</p>
+          <p>National Emergency: <span class="text-accent font-bold">911</span></p>
+          <p>Philippine Red Cross: <span class="text-accent font-bold">143</span></p>
+          <p>PNP: <span class="text-accent font-bold">117</span></p>
+        </div>
+      </div>
+      <div class="mt-10 pt-6 border-t border-white/10 text-xs text-white/50">
+        This is an educational walkthrough of the SafePH app. Data sources: USGS, GDACS, Open-Meteo, OpenStreetMap.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="fixed inset-0 z-[100] hidden bg-black/80 items-center justify-center p-6" onclick="closeLightbox()">
+    <div class="crop-status rounded-2xl shadow-2xl" style="max-width:360px; width:90vw;">
+      <img id="lightboxImg" src="" alt="" />
+    </div>
+  </div>
+
+  <script src="tutorial.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
